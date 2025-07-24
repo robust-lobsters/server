@@ -1,5 +1,15 @@
 package network
 
+import "github.com/gorilla/websocket"
+
 type Client struct {
-	// TODO: 필드 정의
+	Conn *websocket.Conn
+	Id   string
+}
+
+func NewClient(conn *websocket.Conn, id string) *Client {
+	return &Client{
+		Conn: conn,
+		Id:   id,
+	}
 }
