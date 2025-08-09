@@ -1,5 +1,14 @@
 package game
 
+import "encoding/json"
+
 type GameEngine interface {
-	// TODO: 인터페이스 정의
+	HandleEvent(event EventMessage) EventMessage
+}
+
+// 이벤트 처리에 필요한 데이터
+type EventMessage struct {
+	Type      string          // eventType
+	Content   json.RawMessage // data
+	Publisher string          // 디버깅 용도
 }
